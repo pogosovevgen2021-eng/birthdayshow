@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAND SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at center, #8b0000 0%, #2b0000 60%, #000 100%);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    overflow-x: hidden;
+}
+
+/* АНИМАЦИЯ ФОНА */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: repeating-radial-gradient(circle, rgba(255,215,0,0.05) 0px, rgba(255,215,0,0.05) 2px, transparent 3px, transparent 60px);
+    animation: rotateBg 60s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateBg {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.section {
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1.2s forwards;
+}
+
+.section:nth-child(1){ animation-delay: 0.3s;}
+.section:nth-child(2){ animation-delay: 0.6s;}
+.section:nth-child(3){ animation-delay: 0.9s;}
+.section:nth-child(4){ animation-delay: 1.2s;}
+.section:nth-child(5){ animation-delay: 1.5s;}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 80px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: gold;
+    animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+    0%,18%,22%,25%,53%,57%,100% {opacity:1;}
+    20%,24%,55% {opacity:0.4;}
+}
+
+h2 {
+    font-size: 48px;
+    color: #ffcc00;
+    margin-bottom: 20px;
+}
+
+p {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+.card {
+    border: 2px solid gold;
+    margin: 30px auto;
+    padding: 40px;
+    max-width: 700px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+}
+
+.button {
+    display: inline-block;
+    padding: 18px 40px;
+    font-size: 22px;
+    background: linear-gradient(45deg, gold, #ff0000);
+    color: black;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: 0.3s;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.08);}
+    100% { transform: scale(1);}
+}
+
+.button:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+footer {
+    padding: 40px;
+    background: black;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <h1>GRAND CABARET NIGHT</h1>
+    <p>Господа, акробаты, провокаторы и те, кто любит красиво гореть в огнях рампы…</p>
+    <p>Ты приглашён на самое дерзкое представление года — мой День Рождения.</p>
+    <p><strong>Дата:</strong> 00.00.2026<br>
+       <strong>Время:</strong> 19:00<br>
+       <strong>Локация:</strong> (секретное место)</p>
+</div>
+
+<div class="section card">
+    <h2>🎩 DRESS CODE</h2>
+    <p>Красный. Чёрный. Золото.</p>
+    <p>Кожа, бархат, блёстки, сетка.  
+    Провокация приветствуется.  
+    Ты не гость — ты часть шоу.</p>
+</div>
+
+<div class="section card">
+    <h2>🎁 WISHLIST</h2>
+    <p>Твоё присутствие — уже подарок.</p>
+    <p>Если хочешь усилить магию вечера:  
+    Конверт для мечты.  
+    Сертификаты.  
+    Что-то неожиданное и роскошное.</p>
+</div>
+
+<div class="section card">
+    <h2>📞 КОНТАКТЫ</h2>
+    <p>Имя: ________<br>
+       Телефон: +7 _ _ __ __<br>
+       Telegram: @_______</p>
+</div>
+
+<div class="section">
+    <h2>🎟 ПОДТВЕРДИ ПРИСУТСТВИЕ</h2>
+    <p>Ответь до 00.00.2026 — занавес не ждёт.</p>
+    <a href="https://t.me/username" class="button">Я в игре</a>
+</div>
+
+<footer>
+THE SHOW MUST GO ON ✦
+</footer>
+
+</body>
+</html>
