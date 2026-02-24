@@ -3,142 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>День рождения в цирке</title>
+<title>День рождения шоу</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
 <style>
 body {
   margin: 0;
   font-family: 'Cinzel', serif;
+  background: black;
+  color: white;
   overflow-x: hidden;
-  background: repeating-linear-gradient(
-    45deg,
-    #ff0000,
-    #ff0000 40px,
-    #fff200 40px,
-    #fff200 80px
-  );
-  color: #fff;
+  text-align: center;
 }
 
-/* Лампочки по верху */
-.bulbs {
+/* Вход-перфоманс */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
   display: flex;
   justify-content: center;
-  padding: 10px;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
 }
-.bulb {
-  width: 20px;
-  height: 20px;
-  margin: 0 5px;
-  background: yellow;
-  border-radius: 50%;
-  box-shadow: 0 0 15px yellow;
-  animation: blink 1.5s infinite alternate;
+#intro h1 {
+  font-size: 60px;
+  color: #ff0000;
+  text-shadow: 3px 3px 10px yellow;
+  animation: blink 1s infinite;
 }
-.bulb:nth-child(even) { animation-delay: 0.75s; }
-@keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+@keyframes blink { 50% { opacity: 0.3; } }
 
-/* Занавес */
-.curtain {
-  position: relative;
-  width: 100%;
-  height: 300px;
-  background: linear-gradient(to bottom, #a60000, #ff0000);
-  transform-origin: top;
-  animation: curtainDrop 2s forwards;
+/* Исчезновение интро */
+.fade-out {
+  animation: fadeOut 2s forwards;
 }
-@keyframes curtainDrop { 0% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
 
-/* Контейнер текста */
+/* Основной контент */
 .container {
-  max-width: 800px;
-  margin: -100px auto 0;
-  padding: 20px;
-  text-align: center;
-  animation: fadeIn 3s ease 2s forwards;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
   opacity: 0;
+  animation: fadeIn 2s ease 2.5s forwards;
 }
+
 @keyframes fadeIn { to { opacity: 1; } }
 
-h1 {
-  font-size: 36px;
-  color: #fff200;
-  text-shadow: 2px 2px 5px #a60000;
+h2 {
+  font-size: 40px;
+  color: #ffcc00;
   margin-bottom: 20px;
-  animation: slideIn 2s ease forwards;
 }
-@keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 p {
-  font-size: 20px;
+  font-size: 22px;
+  line-height: 1.6;
+  margin: 15px 0;
   color: #fff;
-  margin: 10px 0;
 }
 
 .warning {
   color: #ff0000;
-  font-size: 22px;
+  font-size: 28px;
+  margin: 20px 0;
   animation: blinkText 1s infinite;
 }
 @keyframes blinkText { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
 
 img {
-  width: 300px;
-  margin-top: 30px;
+  width: 350px;
+  margin: 30px 0;
   border: 5px solid yellow;
   box-shadow: 0 0 30px yellow;
-  animation: popIn 1s ease forwards;
-  opacity: 0;
 }
-@keyframes popIn { to { opacity: 1; transform: scale(1); } from { opacity: 0; transform: scale(0.5); } }
 
+/* Дресс-код */
 .dresscode {
-  background: rgba(0,0,0,0.6);
   margin-top: 50px;
   padding: 30px;
-  border: 3px solid #ff0000;
-  border-radius: 10px;
-  animation: fadeIn 3s ease 5s forwards;
-  opacity: 0;
+  border-top: 3px solid red;
+  text-align: left;
+  font-size: 20px;
 }
 </style>
 </head>
 <body>
 
-<!-- Лампочки -->
-<div class="bulbs">
-  <div class="bulb"></div>
-  <div class="bulb"></div>
-  <div class="bulb"></div>
-  <div class="bulb"></div>
-  <div class="bulb"></div>
-  <div class="bulb"></div>
+<div id="intro">
+  <h1>Дамы и господа…<br>Мир сошёл с ума</h1>
 </div>
-
-<!-- Занавес -->
-<div class="curtain"></div>
 
 <div class="container">
-<h1>Привет! 🎪</h1>
-<p>В сложные времена, когда происходящее вокруг больше похоже на арену цирка, чем на реальный мир, я приглашаю тебя на свой день рождения, где мы вместе примем весь этот абсурд и доведём его до апогея!</p>
+  <h2>Привет!</h2>
+  <p>В сложные времена, когда происходящее вокруг больше похоже на арену цирка, чем на реальный мир, я приглашаю тебя на свой день рождения, где мы вместе примем весь этот абсурд и доведём его до апогея!</p>
 
-<p>📅 Дата: 6 апреля 2026<br>
-🕕 Время: Welcome с 18:00<br>
-📍 Место: (вставим)</p>
+  <p>📅 Дата: 6 апреля 2026<br>
+     🕕 Welcome с 18:00<br>
+     📍 Место: (вставим)</p>
 
-<p class="warning">ВОЗМОЖНО, ОПАСНО ДЛЯ ЖИЗНИ. Хихик!</p>
+  <p class="warning">ВОЗМОЖНО, ОПАСНО ДЛЯ ЖИЗНИ. Хихик!</p>
 
-<img src="arina.jpg" alt="Аріна Дедблонд">
+  <img src="arina.jpg" alt="Аріна Дедблонд">
 
-<div class="dresscode">
-<h2>Дресс-код</h2>
-<p>Не бойся выглядеть смешно или глупо, мой день рождения — тот случай, когда нужно перебарщивать! Если ты делишь со мной праздник впервые, не переживай, что только ты «как дурак» придёшь в костюме, скорее наоборот — «как дурак» — это прийти без костюма, проверено годами моих концертов и вечеринок!</p>
-<p>Клоуны, дрессировщики, акробаты, фокусники, силачи, цирковые животные — чем ярче и абсурднее, тем лучше. Спасибо!</p>
+  <div class="dresscode">
+    <h2>Дресс-код</h2>
+    <p>Не бойся выглядеть смешно или глупо, мой день рождения — тот случай, когда нужно перебарщивать! Если ты делишь со мной праздник впервые, не переживай, что только ты «как дурак» придёшь в костюме, скорее наоборот — «как дурак» — это прийти без костюма, проверено годами моих концертов и вечеринок!</p>
+    <p>Клоуны, дрессировщики, акробаты, фокусники, силачи, цирковые животные — чем ярче и абсурднее, тем лучше. Спасибо!</p>
+  </div>
 </div>
-</div>
+
+<script>
+// Прячем интро через 2.5 сек
+setTimeout(() => {
+  const intro = document.getElementById('intro');
+  intro.classList.add('fade-out');
+}, 2500);
+</script>
 
 </body>
 </html>
-</body>
-</html>
+
 
